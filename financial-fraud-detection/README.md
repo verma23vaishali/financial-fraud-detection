@@ -1,6 +1,6 @@
 # Financial Transaction Fraud Detection & Risk Analytics
 
-> An end-to-end machine learning pipeline for detecting fraudulent financial transactions using a **5,493-record** working dataset. The project covers data validation, feature engineering, imbalanced classification, Random Forest modeling, fraud-risk scoring, evaluation, SQL analytics, Jupyter workflow, unit testing, and GitHub Actions CI.
+> An end-to-end machine learning pipeline for detecting fraudulent financial transactions using a **5,492-record** working dataset. The project covers data validation, feature engineering, imbalanced classification, Random Forest modeling, fraud-risk scoring, evaluation, SQL analytics, Jupyter workflow, unit testing, and GitHub Actions CI.
 
 ---
 
@@ -53,17 +53,17 @@ The pipeline includes:
 
 ## Dataset
 
-The attached project uses a **5,493-record working dataset** derived from the supplied credit-card transaction sample.
+The attached project uses a **5,492-record working dataset** derived from the supplied credit-card transaction sample.
 
-> **Dataset note:** the original `data/sample/creditcard_sample.csv` supplied with the project contained 5,492 rows (5,000 legitimate + 492 fraud). To meet the requested 5,493-record working dataset, one deterministic legitimate demonstration transaction was added to `data/raw/creditcard.csv`. The addition is documented here for transparency.
+> **Dataset note:** the working dataset contains 5,492 rows (5,000 legitimate + 492 fraud), the same records as `data/sample/creditcard_sample.csv`.
 
 | Attribute | Value |
 |---|---:|
-| Working records | **5,493** |
+| Working records | **5,492** |
 | Features | **30 input features** |
 | Total columns | **31** |
 | Fraud transactions | **492** |
-| Legitimate transactions | **5,001** |
+| Legitimate transactions | **5,000** |
 | Fraud rate | **8.96%** |
 | Target | `Class` |
 | Target values | `0 = Legitimate`, `1 = Fraud` |
@@ -319,33 +319,33 @@ The model was trained using an **80/20 stratified train/test split** with `rando
 
 | Metric | Result |
 |---|---:|
-| ROC-AUC | **0.9848** |
-| PR-AUC | **0.9457** |
-| Precision | **0.9655** |
-| Recall | **0.8571** |
-| F1 Score | **0.9081** |
+| ROC-AUC | **0.9846** |
+| PR-AUC | **0.9310** |
+| Precision | **0.9540** |
+| Recall | **0.8469** |
+| F1 Score | **0.8973** |
 
 ### Test-set confusion matrix
 
 | Actual / Predicted | Legitimate | Fraud |
 |---|---:|---:|
-| Legitimate | 998 | 3 |
-| Fraud | 14 | 84 |
+| Legitimate | 997 | 4 |
+| Fraud | 15 | 83 |
 
-The model therefore identified **84 of 98 fraud transactions** in the held-out test set at the default 0.50 probability threshold.
+The model therefore identified **83 of 98 fraud transactions** in the held-out test set at the default 0.50 probability threshold.
 
 ### Full-dataset evaluation
 
-For reference, the saved model was also scored against the complete 5,493-record working dataset:
+For reference, the saved model was also scored against the complete 5,492-record working dataset:
 
 | Metric | Result |
 |---|---:|
-| ROC-AUC | **0.9978** |
-| PR-AUC | **0.9917** |
-| Accuracy | **0.9964** |
-| Fraud Precision | **0.9896** |
-| Fraud Recall | **0.9695** |
-| Fraud F1 | **0.9795** |
+| ROC-AUC | **0.9977** |
+| PR-AUC | **0.9891** |
+| Accuracy | **0.9960** |
+| Fraud Precision | **0.9876** |
+| Fraud Recall | **0.9675** |
+| Fraud F1 | **0.9774** |
 
 > Full-dataset metrics are not a substitute for held-out test performance. The test-set metrics are the appropriate figures for assessing generalization.
 
@@ -507,7 +507,7 @@ The workflow automatically runs the test suite when changes are pushed to GitHub
 ## Key Findings
 
 1. **Fraud is a minority-class problem.** Accuracy alone is not sufficient for evaluating a fraud model.
-2. **The class-weighted Random Forest performs strongly** on the held-out sample, achieving approximately **0.985 ROC-AUC** and **0.946 PR-AUC**.
+2. **The class-weighted Random Forest performs strongly** on the held-out sample, achieving approximately **0.985 ROC-AUC** and **0.931 PR-AUC**.
 3. **Recall is critical** because missing a fraudulent transaction can have a higher business cost than investigating a legitimate transaction.
 4. **Precision is also important** because excessive false-positive alerts can overwhelm fraud-investigation teams and negatively affect customers.
 5. **PR-AUC is especially useful** for this problem because it focuses on performance for the positive/fraud class.
@@ -520,8 +520,7 @@ The workflow automatically runs the test suite when changes are pushed to GitHub
 
 | Limitation | Details |
 |---|---|
-| Small working dataset | The attached working dataset contains 5,493 records and should not be treated as a production-scale fraud dataset. |
-| Synthetic demonstration row | One legitimate demonstration record was added to reach the requested 5,493-record working dataset. |
+| Small working dataset | The attached working dataset contains 5,492 records and should not be treated as a production-scale fraud dataset. |
 | Anonymized features | `V1`–`V28` have limited direct business interpretability. |
 | Class distribution | The sample's fraud ratio differs from many real-world transaction streams. |
 | Threshold | The 0.50 fraud threshold is illustrative and not cost-optimized. |
@@ -605,11 +604,11 @@ python -m pytest -q
 Expected held-out test performance is approximately:
 
 ```text
-ROC-AUC : 0.9848
-PR-AUC  : 0.9457
-Precision: 0.9655
-Recall   : 0.8571
-F1       : 0.9081
+ROC-AUC : 0.9846
+PR-AUC  : 0.9310
+Precision: 0.9540
+Recall   : 0.8469
+F1       : 0.8973
 ```
 
 ---
